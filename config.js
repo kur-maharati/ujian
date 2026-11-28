@@ -13,7 +13,7 @@ const APP_CONFIG = {
 
   // URL Google Apps Script
   // Akan diisi setelah backend selesai dibuat dan di-deploy.
-  API_URL: "1uwTRu5QQGoV2jYwqaWNaO8UJNw3EyCsgJu88lkyMQdk",
+  API_URL: "https://script.google.com/a/macros/binaharatipama.com/s/AKfycbyU4vLOXZTMOqhMpyt6eomQoAZ3pafQffqbvZUyF4zHDl02AH9wa7lDhTquIUkGLQpd/exec",
 
   // Pengaturan aplikasi
   SETTINGS: {
