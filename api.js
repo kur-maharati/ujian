@@ -110,10 +110,10 @@
         }
       }
 
-      function handleMessage(event) {
+
+function handleMessage(event) {
   let response = event.data;
 
-  // Mendukung respons yang dikirim sebagai teks JSON.
   if (typeof response === "string") {
     try {
       response = JSON.parse(response);
@@ -122,20 +122,17 @@
     }
   }
 
-  // Cocokkan identitas permintaan.
   if (!response || response.source !== SOURCE_NAME) return;
   if (response.requestId !== requestId) return;
 
-        if (!response || response.source !== SOURCE_NAME) return;
-        if (response.requestId !== requestId) return;
+  if (response.success !== true) {
+    finish(new Error(response.message || "Permintaan gagal."));
+    return;
+  }
 
-        if (response.success !== true) {
-          finish(new Error(response.message || "Permintaan gagal."));
-          return;
-        }
+  finish(null, response.data);
+}
 
-        finish(null, response.data);
-      }
 
       window.addEventListener("message", handleMessage);
 
