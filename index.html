@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAHARATI EXAM SCHEDULER</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- LOGIN ADMIN -->
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">M</div>
+      <p class="eyebrow">SMK MAHARATI</p>
+      <h1>Exam Scheduler</h1>
+      <p class="muted">Sistem otomatisasi penyusunan jadwal ujian</p>
+
+      <form id="loginForm">
+        <label>Username administrator</label>
+        <input id="username" required placeholder="Username">
+
+        <label>Password</label>
+        <input id="password" type="password" required placeholder="Password">
+
+        <button class="btn primary full" type="submit">
+          Masuk ke aplikasi
+        </button>
+
+        <p id="loginMessage" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- APLIKASI ADMIN -->
+  <div id="appView" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small">M</div>
+        <div>
+          <b>MAHARATI</b>
+          <small>EXAM SCHEDULER</small>
+        </div>
+      </div>
+
+      <div class="side-label">MENU ADMINISTRATOR</div>
+
+      <nav id="navigation">
+        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="guru">♙ <span>Data Guru</span></button>
+        <button class="nav-item" data-page="siswa">♧ <span>Data Siswa</span></button>
+        <button class="nav-item" data-page="pengampu">▤ <span>Guru & Pengampu</span></button>
+        <button class="nav-item" data-page="ujian">▣ <span>Penugasan Ujian</span></button>
+        <button class="nav-item" data-page="waktu">◷ <span>Pengaturan Waktu</span></button>
+        <button class="nav-item" data-page="jadwal">▦ <span>Hasil Jadwal</span></button>
+        <button class="nav-item" data-page="cetak">▧ <span>Print Center</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="online-dot"></span> Terhubung ke database
+        <button id="logoutBtn" class="logout">Keluar ↗</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SISTEM MANAJEMEN UJIAN</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+
+        <div class="admin-chip">
+          <span class="avatar">A</span>
+          <span>
+            <b>Administrator</b>
+            <small>SMK Maharati</small>
+          </span>
+        </div>
+      </header>
+
+      <div id="alertArea"></div>
+
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page">
+
+        <div class="welcome">
+          <div>
+            <p class="eyebrow light">SELAMAT DATANG</p>
+            <h1>Kelola ujian lebih mudah.</h1>
+            <p>Atur data, susun jadwal otomatis, dan cetak dokumen ujian dalam satu tempat.</p>
+          </div>
+          <div class="welcome-icon">▦</div>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card">
+            <span>Total Guru</span>
+            <strong id="statGuru">0</strong>
+            <small>Data guru terdaftar</small>
+          </article>
+
+          <article class="stat-card">
+            <span>Total Siswa</span>
+            <strong id="statSiswa">0</strong>
+            <small>Data peserta ujian</small>
+          </article>
+
+          <article class="stat-card">
+            <span>Jadwal Berhasil</span>
+            <strong id="statBerhasil">0</strong>
+            <small>Kegiatan terjadwal</small>
+          </article>
+
+          <article class="stat-card">
+            <span>Belum Terjadwal</span>
+            <strong id="statGagal">0</strong>
+            <small>Perlu pemeriksaan</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Mulai penjadwalan</h3>
+                <p>Generate jadwal berdasarkan data dan ketentuan yang sudah diinput.</p>
+              </div>
+            </div>
+
+            <button id="generateBtn" class="btn primary">
+              ✦ Generate Jadwal Otomatis
+            </button>
+
+            <p class="hint">
+              Sistem memeriksa kecocokan guru-mapel-kelas,
+              ketersediaan guru, peserta, waktu, dan istirahat.
+            </p>
+          </article>
+
+          <article class="panel">
+            <h3>Ketentuan sistem</h3>
+            <ul class="rule-list">
+              <li>Individu: 1 siswa per sesi</li>
+              <li>Kelompok: 3–5 siswa per kelompok</li>
+              <li>Kelas: seluruh siswa diuji bersamaan</li>
+              <li>Guru hanya menguji mapel dan kelas yang diampu</li>
+              <li>Jam operasional dapat diatur per hari</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- DATA GURU -->
+      <section id="page-guru" class="page hidden">
+        <div class="page-tools">
+          <div>
+            <h3>Data Guru</h3>
+            <p>Kelola identitas guru penguji.</p>
+          </div>
+          <button class="btn primary" data-add="guru">＋ Tambah Guru</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Guru</th>
+                  <th>Nama Guru</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableGuru"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA SISWA -->
+      <section id="page-siswa" class="page hidden">
+        <div class="page-tools">
+          <div>
+            <h3>Data Siswa</h3>
+            <p>Data siswa berdasarkan NIS dan kelas.</p>
+          </div>
+          <button class="btn primary" data-add="siswa">＋ Tambah Siswa</button>
+        </div>
+
+        <div class="panel import-panel">
+          <div>
+            <b>Impor data siswa</b>
+            <p>Gunakan CSV dengan kolom: NIS, NAMA_SISWA, KELAS.</p>
+            <input type="file" id="csvSiswa" accept=".csv">
+          </div>
+          <button class="btn secondary" id="importSiswaBtn">Impor CSV</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>NIS</th>
+                  <th>Nama Siswa</th>
+                  <th>Kelas</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableSiswa"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- GURU DAN PENGAMPU -->
+      <section id="page-pengampu" class="page hidden">
+        <div class="page-tools">
+          <div>
+            <h3>Guru & Mata Pelajaran</h3>
+            <p>Atur guru, mata pelajaran, dan kelas yang diajar.</p>
+          </div>
+          <button class="btn primary" data-add="pengampu">＋ Tambah Pengampu</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Guru</th>
+                  <th>Nama Guru</th>
+                  <th>Mata Pelajaran</th>
+                  <th>Kelas</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tablePengampu"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PENUGASAN UJIAN -->
+      <section id="page-ujian" class="page hidden">
+        <div class="page-tools">
+          <div>
+            <h3>Penugasan Ujian</h3>
+            <p>Satu baris untuk satu jenis ujian, mapel, dan kelas.</p>
+          </div>
+          <button class="btn primary" data-add="ujian">＋ Tambah Penugasan</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Ujian</th>
+                  <th>Jenis</th>
+                  <th>Mapel</th>
+                  <th>Kelas</th>
+                  <th>Durasi</th>
+                  <th>Aktif</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableUjian"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PENGATURAN WAKTU -->
+      <section id="page-waktu" class="page hidden">
+        <div class="page-tools">
+          <div>
+            <h3>Pengaturan Waktu</h3>
+            <p>Atur jam operasional dan waktu istirahat setiap hari.</p>
+          </div>
+          <button class="btn primary" data-add="waktu">＋ Tambah Hari</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Mulai</th>
+                  <th>Selesai</th>
+                  <th>Istirahat Mulai</th>
+                  <th>Istirahat Selesai</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableWaktu"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- HASIL JADWAL -->
+      <section id="page-jadwal" class="page hidden">
+        <div class="page-tools">
+          <div>
+            <h3>Hasil Penjadwalan</h3>
+            <p>Periksa jadwal berhasil dan kegiatan yang belum mendapat slot.</p>
+          </div>
+          <button class="btn secondary" id="refreshBtn">↻ Refresh</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Jam</th>
+                  <th>Jenis</th>
+                  <th>Mapel</th>
+                  <th>Kelas</th>
+                  <th>Guru</th>
+                  <th>Peserta</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tableJadwal"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRINT CENTER -->
+      <section id="page-cetak" class="page hidden">
+        <div class="page-tools">
+          <div>
+            <h3>Print Center</h3>
+            <p>Siapkan tiga dokumen utama dari hasil jadwal.</p>
+          </div>
+        </div>
+
+        <div class="print-cards">
+          <article class="panel print-card">
+            <div class="print-icon">▣</div>
+            <h3>Kartu Ujian Siswa</h3>
+            <p>Jadwal lengkap setiap siswa berdasarkan NIS.</p>
+            <button class="btn primary" data-print="siswa">Cetak Kartu</button>
+          </article>
+
+          <article class="panel print-card">
+            <div class="print-icon">▦</div>
+            <h3>Jadwal Guru</h3>
+            <p>Daftar peserta yang diuji setiap guru per hari.</p>
+            <button class="btn primary" data-print="guru">Cetak Jadwal Guru</button>
+          </article>
+
+          <article class="panel print-card">
+            <div class="print-icon">▤</div>
+            <h3>Jadwal Umum</h3>
+            <p>Rekap seluruh kegiatan ujian dalam satu tabel.</p>
+            <button class="btn primary" data-print="umum">Cetak Jadwal Umum</button>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL INPUT DATA -->
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog">
+      <div class="modal-head">
+        <h3 id="modalTitle">Tambah Data</h3>
+        <button type="button" class="icon-btn" id="closeDialog">×</button>
+      </div>
+
+      <div id="formFields" class="form-grid"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" id="cancelDialog">Batal</button>
+        <button type="submit" class="btn primary">Simpan Data</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
