@@ -111,10 +111,20 @@
       }
 
       function handleMessage(event) {
-        // Pastikan pesan berasal dari iframe permintaan ini.
-        if (event.source !== iframe.contentWindow) return;
+  let response = event.data;
 
-        const response = event.data;
+  // Mendukung respons yang dikirim sebagai teks JSON.
+  if (typeof response === "string") {
+    try {
+      response = JSON.parse(response);
+    } catch (error) {
+      return;
+    }
+  }
+
+  // Cocokkan identitas permintaan.
+  if (!response || response.source !== SOURCE_NAME) return;
+  if (response.requestId !== requestId) return;
 
         if (!response || response.source !== SOURCE_NAME) return;
         if (response.requestId !== requestId) return;
